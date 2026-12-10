@@ -28,3 +28,7 @@ El cuestionario inicial usa cinco pasos. El perfil permite ajustar objetivo, exp
 ## Fotografía
 
 El catálogo incluye 500 imágenes generadas: 300 de técnica (tres fases por ejercicio), 100 de recetas y 100 de alimentos. El catálogo muestra cada imagen en su ficha y agrupa las nuevas en láminas WebP que se descargan al consultar las fichas. Las láminas descargadas quedan disponibles sin conexión. Las imágenes de técnica están pendientes de revisión por un entrenador.
+
+## Publicar en GitHub Pages
+
+Para el despliegue desde una rama, elegí `main` y `/(root)` en Settings → Pages. La entrada de la raíz abre `brava/`. Al cambiar la revisión de los recursos, usá el mismo valor en `brava/index.html` y `brava/sw.js` para que la aplicación instalada también pueda cargar la versión exacta sin conexión.
