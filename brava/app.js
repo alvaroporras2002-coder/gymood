@@ -9,7 +9,7 @@ let nutritionTab = 'recipes';
 let pantryOnly = false;
 let setupStep = 0;
 let draft;
-let movement = 0;
+let motionPlaying = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 let recipeStep = -1;
 let pantryView = 'selected';
 let exerciseLimit = 12;
@@ -240,11 +240,15 @@ function session(){
   }
   const item = exercises[entry.id];
   app.innerHTML = '<div class="setup-top"><a class="text-button" href="#entrenar">‹ Mi sesión</a><small>Ejercicio '+(active.index+1)+' de '+active.items.length+'</small></div>'+heading(item.name,entry.sets+' '+(entry.sets===1?'serie':'series')+' · '+entry.reps+' '+entry.unit)+
-    phaseGuide(item)+lastPerformance(item.id)+seriesForm(item.id,entry,active.set+1)+'<div class="toolbar session-tools"><button class="secondary" data-action="next-exercise">Saltar ejercicio</button><button class="text-button" data-action="end-session">Cerrar sesión</button></div>';
+    motionGuide(item)+lastPerformance(item.id)+seriesForm(item.id,entry,active.set+1)+'<div class="toolbar session-tools"><button class="secondary" data-action="next-exercise">Saltar ejercicio</button><button class="text-button" data-action="end-session">Cerrar sesión</button></div>';
 }
-function phaseGuide(item){
+function motionGuide(item){
   const labels=['Inicio','Movimiento','Final'];
-  return '<section class="movement">'+image(item.photos[movement],'movement-image')+'<div class="phases">'+labels.map((label,index)=>'<button class="phase" data-action="phase" data-id="'+index+'" aria-pressed="'+(index===movement)+'" aria-label="'+label+'">'+image(item.photos[index],'catalog-image')+'<span>'+label+'</span></button>').join('')+'</div><p class="callout">'+esc(item.steps[movement])+'</p></section>';
+  const gif='photos/motion/exercise-'+item.id+'.gif';
+  return '<section class="movement" aria-label="Guía de técnica"><div class="motion-preview">'+
+    (motionPlaying?'<img class="motion-gif" src="'+gif+'" alt="'+esc('Demostración de '+item.name)+'" width="232" height="202" decoding="async">':image(item.photos[0],'movement-image'))+
+    '</div><div class="motion-controls"><button class="secondary" data-action="toggle-motion" data-id="'+item.id+'">'+(motionPlaying?'Pausar animación':'Reproducir animación')+'</button></div>'+
+    '<ol class="motion-steps">'+item.steps.map((step,index)=>'<li><strong>'+labels[index]+'</strong><span>'+esc(step)+'</span></li>').join('')+'</ol></section>';
 }
 function seriesForm(id,entry={},number){
   const timed=entry.unit==='s';
@@ -322,7 +326,7 @@ function openDetail(kind,id,keepScroll=false){
   detail.dataset.id=id;
   let content;
   if(kind==='exercise'){
-    content = '<p>'+item.muscle+' · '+item.equipment+'</p>'+phaseGuide(item)+lastPerformance(id)+seriesForm(id)+exerciseHistory(id);
+    content = '<p>'+item.muscle+' · '+item.equipment+'</p>'+motionGuide(item)+lastPerformance(id)+seriesForm(id)+exerciseHistory(id);
   } else if(kind==='recipe'){
     const count=foodMatch(item);
     const owned=state.profile?.pantry||[];
@@ -390,16 +394,25 @@ const onRoute = route => document.body.dataset.screen===route;
 function advanceExercise(){
   state.session.index++;
   state.session.set=0;
-  movement=0;
   save();
   session();
   window.scrollTo(0,0);
 }
+document.addEventListener('error',event=>{
+  if(!event.target.classList?.contains('motion-gif')) return;
+  const guide=event.target.closest('.movement');
+  if(!guide) return;
+  const control=guide.querySelector('[data-action="toggle-motion"]');
+  const item=exercises[Number(control.dataset.id)];
+  guide.querySelector('.motion-preview').innerHTML=image(item.photos[0],'movement-image');
+  control.textContent='Volver a cargar animación';
+  control.dataset.retry='true';
+},true);
 document.addEventListener('click', event=>{
   const control = event.target.closest('button');
   if(!control) return;
   const {open,id,tab,action,type,key} = control.dataset;
-  if(open){movement=0;recipeStep=-1;openDetail(open,Number(id));}
+  if(open){recipeStep=-1;openDetail(open,Number(id));}
   if(tab){nutritionTab=tab;nutrition();}
   if(action==='close') detail.close();
   if(action==='setup-back'){
@@ -414,7 +427,7 @@ document.addEventListener('click', event=>{
     try{localStorage.removeItem(storageKey);}
     catch{alert('No se pudo reiniciar BRAVA en este dispositivo.');return;}
     state=structuredClone(defaults);
-    nutritionTab='recipes';pantryOnly=false;pantryView='selected';movement=0;recipeStep=-1;
+    nutritionTab='recipes';pantryOnly=false;pantryView='selected';motionPlaying=!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;recipeStep=-1;
     location.hash='#configurar';
   }
   if(action==='postpone'||action==='resume-today'){
@@ -441,7 +454,6 @@ document.addEventListener('click', event=>{
       state.session={items:workoutPlan(p).map(item=>({id:item.id,...prescription(item,p)})),index:0,set:0,recorded:0,exerciseIds:[]};
       save();
     }
-    movement=0;
     location.hash='#sesion';
   }
   if(action==='next-exercise'&&state.session) advanceExercise();
@@ -457,12 +469,11 @@ document.addEventListener('click', event=>{
     else save();
     location.hash='#progreso';
   }
-  if(action==='phase'){
-    movement=Number(id);
+  if(action==='toggle-motion'){
+    motionPlaying=Boolean(control.dataset.retry)||!motionPlaying;
     const guide=control.closest('.movement');
-    const entry=onRoute('sesion')?state.session.items[state.session.index]:{id:Number(detail.dataset.id)};
-    guide.outerHTML=phaseGuide(exercises[entry.id]);
-    (detail.open?detail:app).querySelector('[data-action="phase"][data-id="'+id+'"]').focus({preventScroll:true});
+    guide.outerHTML=motionGuide(exercises[Number(id)]);
+    (detail.open?detail:app).querySelector('[data-action="toggle-motion"]').focus({preventScroll:true});
   }
   if(action==='recipe-step'){
     recipeStep=Number(id);
