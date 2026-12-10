@@ -1,4 +1,4 @@
-const revision = 'coach-v5';
+const revision = 'motion-v6';
 const cacheName = 'brava-' + revision;
 const versioned = ['style.css','catalog.js','app.js','icon.svg','icon-192.png','manifest.webmanifest'];
 const shell = ['./','./index.html','./hero-home.webp','./icon-192.png','./icon-512.png',...versioned.map(path => './' + path + '?v=' + revision)];
@@ -8,7 +8,8 @@ self.addEventListener('install', event => event.waitUntil(caches.open(cacheName)
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('brava-') && key!==cacheName).map(key=>caches.delete(key))))));
 self.addEventListener('fetch', event => {
   if(event.request.method!=='GET' || new URL(event.request.url).origin!==self.location.origin) return;
-  if(new URL(event.request.url).pathname.includes('/photos/catalog/')) {
+  const path = new URL(event.request.url).pathname;
+  if(path.includes('/photos/catalog/') || path.includes('/photos/motion/')) {
     event.respondWith(caches.open(cacheName).then(async cache => {
       const existing = await cache.match(event.request);
       if(existing) return existing;
