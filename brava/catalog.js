@@ -175,3 +175,13 @@ for (const [kind, items] of Object.entries({foods, recipes})) {
     items[index].photo = tilePhoto(src, first, columns, rows, width, height, items[index].name);
   }
 }
+
+// Keep the existing recipe IDs stable for saved meal records.
+[
+  ['Avena con banano y canela',[['Avena','½ taza'],['Banano','1 unidad'],['Canela','al gusto']],['Cociná la avena en agua según el empaque.','Cortá el banano en rodajas.','Serví la avena con banano y canela.']],
+  ['Yogur con fresa y chía',[['Yogur natural','¾ taza'],['Fresa','½ taza'],['Semillas de chía','1 cucharadita']],['Lavá y cortá las fresas.','Colocá el yogur y la chía en un tazón.','Añadí las fresas y serví.']],
+  ['Tortillas con huevo y aguacate',[['Tortilla de maíz','2 unidades'],['Huevo','2 unidades'],['Aguacate','¼ unidad']],['Herví los huevos hasta que estén firmes.','Calentá las tortillas y cortá el aguacate.','Repartí los huevos en rodajas y el aguacate sobre las tortillas.']],
+  ['Tostadas con cottage y mango',[['Pan integral','2 rebanadas'],['Queso cottage','½ taza'],['Mango','½ taza']],['Tostá el pan integral y cortá el mango.','Repartí el queso cottage sobre el pan.','Agregá el mango y serví.']]
+].forEach(([name,ingredients,steps],index)=>{
+  recipes.push({id:recipes.length,name,ingredients,steps,vegetarian:true,breakfast:true,photo:{src:'photos/breakfast-'+index+'.webp',alt:name}});
+});
