@@ -22,4 +22,4 @@ El cuestionario inicial adapta las sesiones a experiencia, objetivo, equipo, tie
 
 ## Fotografía
 
-Esta versión incluye una portada y 27 imágenes generadas: tres fases para cada uno de tres ejercicios (sentadilla con peso corporal, flexión clásica y puente de glúteos), nueve recetas y nueve alimentos. Las fichas restantes conservan sus instrucciones o ingredientes.
+El catálogo incluye 500 imágenes generadas: 300 de técnica (tres fases por ejercicio), 100 de recetas y 100 de alimentos. El catálogo muestra cada imagen en su ficha y agrupa las nuevas en láminas WebP que se descargan al consultar las fichas. Las láminas descargadas quedan disponibles sin conexión. Las imágenes de técnica están pendientes de revisión por un entrenador.

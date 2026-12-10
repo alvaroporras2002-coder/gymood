@@ -14,7 +14,14 @@ const empty = message => '<p class="empty">'+message+'</p>';
 const heading = (title,description) => '<h1>'+title+'</h1><p>'+description+'</p>';
 const metrics = (value,label) => '<div class="card metric"><strong>'+value+'</strong><small>'+label+'</small></div>';
 const card = (title,meta,kind,index,photo) => '<button class="card" data-open="'+kind+'" data-id="'+index+'">'+image(photo,'catalog-image')+'<strong>'+title+'</strong><small>'+meta+'</small></button>';
-const image = (photo,css='') => photo ? '<img class="'+css+'" src="'+esc(photo.src)+'" alt="'+esc(photo.alt)+'" loading="lazy">' : '';
+const image = (photo,css='') => {
+  if(!photo) return '';
+  const alt = css === 'catalog-image' ? '' : esc(photo.alt);
+  if(!photo.tile) return '<img class="'+css+'" src="'+esc(photo.src)+'" alt="'+alt+'" loading="lazy">';
+  const {column,row,columns,rows,width,height} = photo.tile;
+  const layout = 'aspect-ratio:'+width+'/'+height+';--tile-x:'+(-column*100)+'%;--tile-y:'+(-row*100)+'%;--sheet-width:'+(columns*100)+'%;--sheet-height:'+(rows*100)+'%';
+  return '<span class="photo-tile '+css+'" style="'+layout+'"><img src="'+esc(photo.src)+'" alt="'+alt+'" loading="lazy" decoding="async"></span>';
+};
 const select = (name,label,options,value) => '<label>'+label+'<select name="'+name+'">'+options.map(([key,text])=>'<option value="'+key+'" '+(String(value)===String(key)?'selected':'')+'>'+text+'</option>').join('')+'</select></label>';
 const foodMatch = recipe => recipe.ingredients.filter(([name])=>state.profile?.pantry.includes(name)).length;
 const foodAllowed = recipe => (state.profile?.diet!=='vegetariana'||recipe.vegetarian) && !recipe.ingredients.some(([name])=>state.profile?.avoid.includes(name));
