@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#141613">
+<meta name="theme-color" content="#f7f6f0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>BRAVA · Entrená a tu ritmo</title>
 <link rel="icon" href="icon.svg">
@@ -14,13 +14,16 @@
 <script src="app.js" defer></script>
 </head>
 <body>
-<header><a href="#hoy" class="brand"><img src="icon.svg" alt="" width="36" height="36">BRAVA<span>.</span></a><a class="profile" href="#perfil" aria-label="Editar perfil">Perfil ↗</a></header>
+<header class="topbar">
+  <a href="#hoy" class="brand" aria-label="BRAVA, inicio"><span aria-hidden="true">//</span> BRAVA</a>
+  <a class="avatar avatar-link" href="#perfil" aria-label="Abrir perfil">B</a>
+</header>
 <main id="app"></main>
-<nav aria-label="Navegación principal">
-<a href="#hoy"><span aria-hidden="true">◈</span>Hoy</a>
-<a href="#entrenar"><span aria-hidden="true">↗</span>Entrenar</a>
-<a href="#nutricion"><span aria-hidden="true">◉</span>Nutrición</a>
-<a href="#progreso"><span aria-hidden="true">▥</span>Progreso</a>
+<nav class="tabs" aria-label="Navegación principal">
+  <a href="#hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9h-6v-6H9v6H3z"/></svg>Hoy</a>
+  <a href="#entrenar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6m3-9v12m12-12v12m3-9v6M6 12h12"/></svg>Entrenar</a>
+  <a href="#nutricion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v6q0 3 3 3t3-3V3M8 3v18m10-18q-4 3-4 10h4m0-10v18"/></svg>Comida</a>
+  <a href="#progreso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19v-4m5 4v-7m5 7V8m5 11V4"/></svg>Progreso</a>
 </nav>
 <dialog id="detail"></dialog>
 </body>

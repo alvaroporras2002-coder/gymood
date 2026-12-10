@@ -18,7 +18,12 @@ Abrí http://localhost:8080. Para instalar en iPhone, abrí una publicación HTT
 - 100 recetas de una porción con ingredientes, cantidades y preparación, agrupadas en familias de platos.
 - 100 alimentos organizados por categoría, con selección para despensa y exclusiones.
 
-El cuestionario inicial adapta las sesiones a experiencia, objetivo, equipo, tiempo disponible y cómo se siente la persona. Nutrición ordena las recetas por disponibilidad en casa. Progreso reúne sesiones, series, comidas y mediciones de peso.
+El cuestionario inicial usa cinco pasos. El perfil permite ajustar objetivo, experiencia, energía, equipo, disponibilidad y preferencias de comida. Las sesiones se pueden retomar después de cerrar la app.
+
+- **Hoy:** plan recomendado y motivo de la selección.
+- **Entrenar:** rutina, guía visual por fase, registro de series y biblioteca.
+- **Comida:** despensa editable, exclusiones y recetas ordenadas por ingredientes disponibles. Cada receta tiene un modo de preparación paso a paso.
+- **Progreso:** sesiones, series, comidas y mediciones de peso.
 
 ## Fotografía
 
