@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BRAVA</title>
+  <script>
+    const app = new URL('./brava/', window.location.href);
+    app.search = window.location.search;
+    app.hash = window.location.hash;
+    window.location.replace(app.href);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=./brava/"></noscript>
+</head>
+<body>
+  <main><a href="./brava/">Abrir BRAVA</a></main>
+</body>
+</html>
